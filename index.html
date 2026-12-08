@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f5, #ffc2dc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #75465d;
+    overflow-x: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,.92);
+    width: 100%;
+    max-width: 430px;
+    padding: 32px 24px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px #d875a333;
+    position: relative;
+    z-index: 2;
+    animation: muncul 1s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #e45c91;
+    margin-bottom: 18px;
+    font-size: 27px;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    background: #ed79a8;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin: 8px 3px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+#pesan, #surprise {
+    display: none;
+    background: #fff0f6;
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 20px;
+    animation: muncul .5s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ed79a8;
+    animation: terbang 6s linear forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes terbang {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% {opacity: .8;}
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #bd829c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="emoji">🧸💗</div>
+
+    <h1>Hey, You!</h1>
+
+    <p>
+        I heard you're not in a good mood today.
+        <br>
+        So, I made this little thing for you.
+    </p>
+
+    <p>
+        Aku nggak tahu apa yang sedang kamu hadapi
+        hari ini. Tapi aku harap kamu nggak terlalu
+        keras sama diri sendiri.
+        <br><br>
+        It's okay to have a bad day.
+        Kamu nggak harus selalu terlihat baik-baik saja.
+    </p>
+
+    <button onclick="tampilPesan()">
+        Open my little message 💌
+    </button>
+
+    <div id="pesan"></div>
+
+    <br>
+
+    <button onclick="tampilSurprise()">
+        One more thing... 🎁
+    </button>
+
+    <div id="surprise">
+        <div style="font-size:50px;">🥺❤️</div>
+        <h3>A Little Reminder</h3>
+
+        <p>
+            Hey, kamu...
+            <br><br>
+            Kalau hari ini melelahkan,
+            istirahatlah sebentar.
+            Jangan lupa makan dan jaga diri.
+            <br><br>
+            Aku mungkin nggak bisa selalu
+            ada di sampingmu, tapi aku
+            selalu berharap kamu baik-baik saja.
+            <br><br>
+            Nggak perlu buru-buru membalas
+            pesan ini. Just take your time.
+            <br><br>
+            <b>You're special. More than you know. 💗</b>
+        </p>
+
+        <p>— Someone who cares about you.</p>
+    </div>
+
+    <div class="footer">
+        Made with love, just for you ♡
+    </div>
+
+</div>
+
+<script>
+const daftarPesan = [
+    "Jangan lupa senyum, walaupun sedikit. 🥺",
+    "Kamu nggak harus menyenangkan semua orang. Bahagiakan dirimu juga.",
+    "Kalau capek, istirahat. Kalau sedih, nggak apa-apa. ❤️",
+    "Semoga besok lebih baik dari hari ini. I'm rooting for you!",
+    "Someone is smiling just by thinking about you. 💗"
+];
+
+let index = 0;
+
+function tampilPesan() {
+    const kotak = document.getElementById("pesan");
+    kotak.style.display = "block";
+    kotak.innerHTML = daftarPesan[index];
+    index = (index + 1) % daftarPesan.length;
+}
+
+function tampilSurprise() {
+    const surprise = document.getElementById("surprise");
+    surprise.style.display = "block";
+    surprise.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+function buatHati() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["♥", "♡", "💗"][
+        Math.floor(Math.random() * 3)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(buatHati, 500);
+</script>
+
+</body>
+</html>
